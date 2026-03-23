@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: 11 11 14;
+    --color-surface: 255 255 255;
+    --color-foreground: 255 255 255;
+    --color-muted: 191 191 191;
+  }
+
+  body {
+    background-color: rgb(var(--color-bg));
+    color: rgb(var(--color-foreground));
+    @apply font-sans min-h-screen selection:bg-primary selection:text-white;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: rgb(var(--color-foreground));
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  /* Elegant glass card */
+  .glass-card {
+    @apply bg-foreground/5 backdrop-blur-md border border-foreground/10 rounded-2xl shadow-xl;
+  }
+  
+  /* Primary glowing button */
+  .btn-primary {
+    @apply px-6 py-3 bg-primary hover:bg-primary-light text-white rounded-full font-medium transition-all duration-300 hover:shadow-[0_0_20px_rgba(100,27,48,0.5)] active:scale-95;
+  }
+  
+  /* Secondary outlined button */
+  .btn-secondary {
+    @apply px-6 py-3 bg-transparent border border-foreground/20 hover:border-secondary-gold/50 hover:bg-foreground/5 text-foreground rounded-full font-medium transition-all duration-300 active:scale-95;
+  }
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-foreground/10 rounded-full hover:bg-foreground/20 transition-colors;
+}
